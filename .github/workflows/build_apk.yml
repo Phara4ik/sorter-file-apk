@@ -24,6 +24,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
 
+      - name: Set Java 17
+        run: |
+          echo "JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64" >> $GITHUB_ENV
+          echo "$JAVA_HOME/bin" >> $GITHUB_PATH
+
       - name: Install Buildozer
         run: |
           pip install --upgrade pip
@@ -33,8 +38,7 @@ jobs:
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK"
-          if [ ! -f "$SDK/cmdline-tools/latest/bin/sdkmanager" ] && [ ! -f "$SDK/tools/bin/sdkmanager" ]; then
-            echo "Downloading Android command line tools..."
+          if [ ! -f "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
             mkdir -p "$SDK/cmdline-tools"
             cd /tmp
             wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
