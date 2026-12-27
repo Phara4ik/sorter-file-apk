@@ -27,21 +27,26 @@ jobs:
       - name: Install Buildozer
         run: |
           pip install --upgrade pip
-          pip install cython buildozer
+          pip install "buildozer==1.5.0" cython
 
-      - name: Check files and show buildozer.spec
+      - name: Prepare Android SDK dirs
         run: |
-          pwd
-          ls -la
-          echo "--- buildozer.spec ---"
-          cat buildozer.spec
-
-      - name: Install stable build-tools
-        run: |
-          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
-          if [ -d "$SDK_ROOT/tools" ]; then
-            yes | "$SDK_ROOT/tools/bin/sdkmanager" --sdk_root="$SDK_ROOT" "build-tools;30.0.3"
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK"
+          if [ ! -f "$SDK/cmdline-tools/latest/bin/sdkmanager" ] && [ ! -f "$SDK/tools/bin/sdkmanager" ]; then
+            echo "Downloading Android command line tools..."
+            mkdir -p "$SDK/cmdline-tools"
+            cd /tmp
+            wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q commandlinetools-linux-11076708_latest.zip -d cmdline-tools
+            mv cmdline-tools/cmdline-tools "$SDK/cmdline-tools/latest"
           fi
+
+      - name: Install build-tools and platform
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --sdk_root="$SDK" "platform-tools" "platforms;android-30" "build-tools;30.0.3"
 
       - name: Build APK
         working-directory: ${{ github.workspace }}
