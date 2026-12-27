@@ -11,6 +11,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,6 +28,12 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install cython buildozer
+
+      - name: Check files
+        run: |
+          pwd
+          ls -la
+          find . -name "buildozer.spec"
 
       - name: Build APK
         run: buildozer -v android debug
