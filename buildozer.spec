@@ -16,6 +16,7 @@ android.ndk = 23b
 android.archs = arm64-v8a, armeabi-v7a
 android.build_tools_version = 30.0.3
 android.allow_backup = True
+android.skip_update = True
 
 [buildozer]
 log_level = 2
