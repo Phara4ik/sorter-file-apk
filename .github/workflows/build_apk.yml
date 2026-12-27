@@ -36,6 +36,13 @@ jobs:
           echo "--- buildozer.spec ---"
           cat buildozer.spec
 
+      - name: Install stable build-tools
+        run: |
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          if [ -d "$SDK_ROOT/tools" ]; then
+            yes | "$SDK_ROOT/tools/bin/sdkmanager" --sdk_root="$SDK_ROOT" "build-tools;30.0.3"
+          fi
+
       - name: Build APK
         working-directory: ${{ github.workspace }}
         run: buildozer -v android debug
