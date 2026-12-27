@@ -29,13 +29,15 @@ jobs:
           pip install --upgrade pip
           pip install cython buildozer
 
-      - name: Check files
+      - name: Check files and show buildozer.spec
         run: |
           pwd
           ls -la
-          find . -name "buildozer.spec"
+          echo "--- buildozer.spec ---"
+          cat buildozer.spec
 
       - name: Build APK
+        working-directory: ${{ github.workspace }}
         run: buildozer -v android debug
 
       - name: Upload APK
